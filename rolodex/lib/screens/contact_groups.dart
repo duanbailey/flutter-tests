@@ -4,19 +4,24 @@ import '../data/contact.dart';
 import '../data/contact_group.dart';
 import '../main.dart';
 
+import 'contacts.dart';
+
 class ContactGroupsPage extends StatelessWidget {
   const ContactGroupsPage({super.key});
 
   @override
   Widget build(BuildContext context) {
     return _ContactGroupsView(
-      selectedListId: 0,
-      onListSelected: (list) {
-        debugPrint(list.toString());
-      },
+      onListSelected: (list) => Navigator.of(context).push(
+        CupertinoPageRoute<void>(
+          title: list.title,
+          builder: (context) => ContactListsPage(listId: list.id),
+        ),
+      ),
     );
   }
 }
+
 
 class _ContactGroupsView extends StatelessWidget {
   const _ContactGroupsView({required this.onListSelected, this.selectedListId});
@@ -81,6 +86,26 @@ class _ContactGroupsView extends StatelessWidget {
           size: 18,
         ),
       ],
+    );
+  }
+}
+
+/// A sidebar component for selecting contact groups on large screens.
+class ContactGroupsSidebar extends StatelessWidget {
+  const ContactGroupsSidebar({
+    super.key,
+    required this.selectedListId,
+    required this.onListSelected,
+  });
+
+  final int selectedListId;
+  final void Function(int) onListSelected;
+
+  @override
+  Widget build(BuildContext context) {
+    return _ContactGroupsView(
+      selectedListId: selectedListId,
+      onListSelected: (list) => onListSelected(list.id),
     );
   }
 }
